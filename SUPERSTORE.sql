@@ -1,0 +1,54 @@
+create database Superstore;
+USE SUPERSTORE;
+SELECT * FROM SUPERSTORE;
+# Find the total sales from the Superstore dataset
+SELECT SUM(SALES) AS TOTALSALES FROM superstore;
+# Find the total profit generated.
+SELECT SUM(PROFIT) AS TOTAL_PROFIT FROM SUPERSTORE;
+# Find the total quantity of products sold.
+SELECT SUM(QUANTITY) AS TOTAL_QUANTITY FROM SUPERSTORE;
+# Show the total sales for each category.
+SELECT CATEGORY,SUM(SALES) AS TOTAL_SALES FROM SUPERSTORE GROUP BY CATEGORY;
+# Show the total profit for each category.
+SELECT CATEGORY,SUM(PROFIT) AS TOTAL_PROFIT FROM SUPERSTORE GROUP BY CATEGORY;
+# Show the total sales for each region.
+SELECT REGION,SUM(SALES) AS TOTAL_SALES FROM SUPERSTORE GROUP BY REGION;
+# Show the total profit for each region.
+SELECT REGION,SUM(PROFIT) AS TOTAL_PROFIT FROM SUPERSTORE GROUP BY REGION;
+# Find the total sales year-wise.
+SELECT YEAR(str_to_date(`ORDER DATE`,'%m/%d/%Y')) AS TS_YW,sum(SALES) AS TOTAL_SALES 
+FROM SUPERSTORE GROUP BY YEAR(STR_TO_DATE(`ORDER DATE`,'%m/%d/%Y')) ORDER BY TS_YW;
+# Find the total sales month-wise across all years.
+SELECT MONTH(str_to_date(`ORDER DATE`,'%m/%d/%Y')) AS TS_MW, SUM(SALES) AS TOTAL_SALES
+FROM SUPERSTORE GROUP BY MONTH(str_to_date(`ORDER DATE`,'%m/%d/%Y')) ORDER BY TS_MW;
+# Show the total sales for each segment.
+SELECT SEGMENT,SUM(SALES) FROM SUPERSTORE GROUP BY SEGMENT;
+# Show the total profit for each segment.
+SELECT SEGMENT,SUM(PROFIT) FROM SUPERSTORE GROUP BY SEGMENT;
+# List the top 10 states by total sales.
+SELECT STATE,SUM(SALES) AS TOTAL_SALES FROM superstore
+GROUP BY STATE ORDER BY SUM(SALES) DESC LIMIT 10;
+# List the bottom 10 states by profit.
+SELECT STATE, SUM(SALES) AS TOTAL_SALES FROM SUPERSTORE GROUP BY STATE 
+ORDER BY SUM(SALES) ASC LIMIT 10;
+# Find the average discount given in each category.
+SELECT CATEGORY, AVG(DISCOUNT) FROM SUPERSTORE GROUP BY CATEGORY;
+# Find the average profit per order.
+SELECT CATEGORY,AVG(PROFIT) FROM SUPERSTORE GROUP BY CATEGORY;
+# Calculate the percentage sales contribution of each region.
+SELECT REGION,SUM(SALES) AS TOTAL_SALES,(SUM(SALES)*100/(SELECT SUM(SALES) FROM SUPERSTORE)) AS PERCENT_CONTRI FROM SUPERSTORE GROUP BY REGION;
+# Find the top 5 customers by total sales.
+SELECT `CUSTOMER NAME`, SUM(SALES) AS TOTAL_SALES FROM SUPERSTORE 
+GROUP BY `CUSTOMER NAME` ORDER BY TOTAL_SALES DESC LIMIT 5;
+# Find the top 5 customers by total profit.
+SELECT `CUSTOMER NAME`, SUM(PROFIT) AS TOTAL_PROFIT FROM SUPERSTORE 
+GROUP BY `CUSTOMER NAME` ORDER BY TOTAL_PROFIT DESC LIMIT 5;
+# List all orders where profit was negative (loss-making orders).
+SELECT * FROM SUPERSTORE WHERE PROFIT<0;
+# Show the total sales for each ship mode.
+SELECT `SHIP MODE`,SUM(SALES) AS TOTAL_SALES FROM SUPERSTORE GROUP BY `SHIP MODE`;
+# Show the total profit for each ship mode.
+SELECT `SHIP MODE`,SUM(PROFIT) AS TOTAL_PROFIT FROM SUPERSTORE GROUP BY `SHIP MODE`;
+# Show category-wise yearly sales trends.
+SELECT CATEGORY, YEAR(str_to_date(`ORDER DATE`,"%m/%d/%Y")) AS YEAR_WISE,SUM(SALES) AS TOTAL_SALES
+FROM SUPERSTORE GROUP BY CATEGORY, YEAR(str_to_date(`ORDER DATE`,"%m/%d/%Y")) ORDER BY CATEGORY,YEAR_WISE;
